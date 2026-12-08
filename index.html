@@ -196,43 +196,51 @@
       mindar-image-target="targetIndex: 0"
     >
 
-      <!-- 右上：写真＋MARI。背景パネルなし -->
+           <!-- 右上：大きな写真＋MARI -->
       <a-entity
         id="stage-1"
         position="0.25 0.455 0.02"
         visible="false"
       >
-        <!-- タップ用の透明領域 -->
         <a-plane
           class="clickable"
           data-action="about"
           data-stage="stage-1"
           width="1.04"
-          height="0.83"
+          height="0.90"
           material="shader: flat; transparent: true; opacity: 0; depthWrite: false; side: double"
         ></a-plane>
 
         <a-circle
           id="avatar-circle"
           class="fade-material"
-          radius="0.19"
-          position="0 0.105 0.012"
+          radius="0.29"
+          position="0 0.12 0.012"
           material="shader: flat; transparent: true; opacity: 0; depthWrite: false"
         ></a-circle>
 
-        <a-text
+                <a-text
           class="card-text"
           value="MARI"
           align="center"
-          position="0 -0.21 0.016"
+          position="0 -0.23 0.016"
           color="#1C293B"
-          width="1.4"
+          width="2.35"
           letter-spacing="3"
           opacity="0"
         ></a-text>
-      </a-entity>
 
-      <!-- 右下：独立したグラス風ボタン -->
+        <a-text
+          class="card-text"
+          value="Make More Possible."
+          align="center"
+          position="0 -0.37 0.016"
+          color="#1C293B"
+          width="1.25"
+          opacity="0"
+        ></a-text>
+
+      <!-- 右下：カプセル形のリンクボタン -->
       <a-entity
         id="stage-2"
         position="0.25 -0.455 0.02"
@@ -255,7 +263,7 @@
           align="center"
           position="0 0.22 0.016"
           color="#1C293B"
-          width="1.12"
+          width="1.9"
           opacity="0"
         ></a-text>
 
@@ -276,10 +284,11 @@
           align="center"
           position="0 -0.22 0.016"
           color="#1C293B"
-          width="1.12"
+          width="1.9"
           opacity="0"
         ></a-text>
       </a-entity>
+
 
       <!-- 下部：16:9動画カード -->
       <a-entity
@@ -359,7 +368,7 @@
       const ctx = canvas.getContext("2d");
 
       const pad = 7;
-      const radius = Math.min(42, (h - pad * 2) / 2);
+      const radius = (h - pad * 2) / 2;
 
       roundedRect(
         ctx,
