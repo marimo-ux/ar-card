@@ -31,7 +31,6 @@
       height: 100%;
     }
 
-    /* 名刺を左側に収めるためのスキャンガイド */
     .mindar-ui-overlay.mindar-ui-scanning {
       align-items: flex-start !important;
       justify-content: flex-start !important;
@@ -46,7 +45,8 @@
       height: min(71.75vw, 323.75px) !important;
     }
 
-    #scan-guide, #toast {
+    #scan-guide,
+    #toast {
       position: fixed;
       left: 50%;
       transform: translateX(-50%);
@@ -84,7 +84,6 @@
       opacity: 1;
     }
 
-    /* 動画プレーヤー */
     #yt-overlay {
       position: fixed;
       inset: 0;
@@ -155,7 +154,9 @@
       aria-modal="true"
       aria-label="Portfolio video"
     >
-      <button id="yt-close" aria-label="Close video">×</button>
+      <button id="yt-close" type="button" aria-label="Close video">
+        ×
+      </button>
 
       <div id="yt-frame">
         <iframe
@@ -190,92 +191,95 @@
     ></a-camera>
 
     <!-- 縦型名刺：幅1、高さ1.75を基準に配置 -->
-    <a-entity id="card-target" mindar-image-target="targetIndex: 0">
+    <a-entity
+      id="card-target"
+      mindar-image-target="targetIndex: 0"
+    >
 
-      <!-- 右上：写真＋MARI -->
-<a-entity
-  id="stage-1"
-  position="0.25 0.455 0.02"
-  visible="false"
->
-  <!-- 背景なし・タップ用の透明領域 -->
-  <a-plane
-    class="clickable"
-    data-action="about"
-    data-stage="stage-1"
-    width="1.04"
-    height="0.83"
-    material="shader: flat; transparent: true; opacity: 0; depthWrite: false; side: double"
-  ></a-plane>
+      <!-- 右上：写真＋MARI。背景パネルなし -->
+      <a-entity
+        id="stage-1"
+        position="0.25 0.455 0.02"
+        visible="false"
+      >
+        <!-- タップ用の透明領域 -->
+        <a-plane
+          class="clickable"
+          data-action="about"
+          data-stage="stage-1"
+          width="1.04"
+          height="0.83"
+          material="shader: flat; transparent: true; opacity: 0; depthWrite: false; side: double"
+        ></a-plane>
 
-  <a-circle
-    id="avatar-circle"
-    class="fade-material"
-    radius="0.19"
-    position="0 0.105 0.012"
-    material="shader: flat; transparent: true; opacity: 0; depthWrite: false"
-  ></a-circle>
+        <a-circle
+          id="avatar-circle"
+          class="fade-material"
+          radius="0.19"
+          position="0 0.105 0.012"
+          material="shader: flat; transparent: true; opacity: 0; depthWrite: false"
+        ></a-circle>
 
-  <a-text
-    class="card-text"
-    value="MARI"
-    align="center"
-    position="0 -0.21 0.016"
-    color="#1C293B"
-    width="1.4"
-    letter-spacing="3"
-    opacity="0"
-  ></a-text>
-</a-entity>
+        <a-text
+          class="card-text"
+          value="MARI"
+          align="center"
+          position="0 -0.21 0.016"
+          color="#1C293B"
+          width="1.4"
+          letter-spacing="3"
+          opacity="0"
+        ></a-text>
+      </a-entity>
 
-      <!-- 右下：独立したリンクボタン -->
-<a-entity
-  id="stage-2"
-  position="0.25 -0.455 0.02"
-  visible="false"
->
-  <!-- Website -->
-  <a-plane
-    class="panel clickable"
-    data-action="website"
-    data-stage="stage-2"
-    position="0 0.22 0.012"
-    width="1.04"
-    height="0.36"
-    material="shader: flat; transparent: true; opacity: 0; depthWrite: false; side: double"
-  ></a-plane>
+      <!-- 右下：独立したグラス風ボタン -->
+      <a-entity
+        id="stage-2"
+        position="0.25 -0.455 0.02"
+        visible="false"
+      >
+        <!-- Website -->
+        <a-plane
+          class="panel clickable"
+          data-action="website"
+          data-stage="stage-2"
+          position="0 0.22 0.012"
+          width="1.04"
+          height="0.36"
+          material="shader: flat; transparent: true; opacity: 0; depthWrite: false; side: double"
+        ></a-plane>
 
-  <a-text
-    class="card-text"
-    value="Website"
-    align="center"
-    position="0 0.22 0.016"
-    color="#1C293B"
-    width="1.12"
-    opacity="0"
-  ></a-text>
+        <a-text
+          class="card-text"
+          value="Website"
+          align="center"
+          position="0 0.22 0.016"
+          color="#1C293B"
+          width="1.12"
+          opacity="0"
+        ></a-text>
 
-  <!-- Instagram -->
-  <a-plane
-    class="panel clickable"
-    data-action="instagram"
-    data-stage="stage-2"
-    position="0 -0.22 0.012"
-    width="1.04"
-    height="0.36"
-    material="shader: flat; transparent: true; opacity: 0; depthWrite: false; side: double"
-  ></a-plane>
+        <!-- Instagram -->
+        <a-plane
+          class="panel clickable"
+          data-action="instagram"
+          data-stage="stage-2"
+          position="0 -0.22 0.012"
+          width="1.04"
+          height="0.36"
+          material="shader: flat; transparent: true; opacity: 0; depthWrite: false; side: double"
+        ></a-plane>
 
-  <a-text
-    class="card-text"
-    value="Instagram"
-    align="center"
-    position="0 -0.22 0.016"
-    color="#1C293B"
-    width="1.12"
-    opacity="0"
-  ></a-text>
-</a-entity>
+        <a-text
+          class="card-text"
+          value="Instagram"
+          align="center"
+          position="0 -0.22 0.016"
+          color="#1C293B"
+          width="1.12"
+          opacity="0"
+        ></a-text>
+      </a-entity>
 
       <!-- 下部：16:9動画カード -->
       <a-entity
@@ -299,24 +303,24 @@
 
   <script>
     // ===================================================
-    // ご自身のURL・動画IDをここに設定してください
-    // 空欄のリンクは開かず、未設定の案内を表示します
+    // 設定
+    // URL・動画IDが空欄なら「準備中」と表示します。
     // ===================================================
-    
     const CONFIG = {
       aboutUrl: "",
       websiteUrl: "",
       instagramUrl: "",
 
-      // YouTubeのURLではなく動画IDを入力
-      // 例：https://www.youtube.com/watch?v=XXXXXXXXXXX
-      // → XXXXXXXXXXX の部分
+      // YouTubeの動画IDを入力
+      // https://www.youtube.com/watch?v=XXXXXXXXXXX
+      // の XXXXXXXXXXX の部分
       youtubeId: "",
 
-      // 同じフォルダに画像を置く。空欄なら「M」を表示
+      // index.html と同じ場所に置いた写真
       avatarSrc: "./Mariface.png",
 
-      // 任意：動画カード用の横長画像。空欄なら紫の背景
+      // 任意：動画カード用の横長画像
+      // 例："./video-cover.jpg"
       videoCoverSrc: ""
     };
 
@@ -329,6 +333,7 @@
 
     function roundedRect(ctx, x, y, width, height, radius) {
       const r = Math.min(radius, width / 2, height / 2);
+
       ctx.beginPath();
       ctx.moveTo(x + r, y);
       ctx.arcTo(x + width, y, x + width, y + height, r);
@@ -345,29 +350,70 @@
       return canvas;
     }
 
+    // ピンクとラベンダーが混ざった半透明グラス
     function createPanelTexture(width = 1.04, height = 0.36) {
-  const scale = 600;
-  const w = Math.round(width * scale);
-  const h = Math.round(height * scale);
-  const canvas = makeCanvas(w, h);
-  const ctx = canvas.getContext("2d");
+      const scale = 700;
+      const w = Math.round(width * scale);
+      const h = Math.round(height * scale);
+      const canvas = makeCanvas(w, h);
+      const ctx = canvas.getContext("2d");
 
-  roundedRect(ctx, 5, 5, w - 10, h - 10, 24);
+      const pad = 7;
+      const radius = Math.min(42, (h - pad * 2) / 2);
 
-  const gradient = ctx.createLinearGradient(0, 0, w, h);
-  gradient.addColorStop(0, "rgba(248,246,252,0.96)");
-  gradient.addColorStop(1, "rgba(228,221,241,0.94)");
+      roundedRect(
+        ctx,
+        pad,
+        pad,
+        w - pad * 2,
+        h - pad * 2,
+        radius
+      );
 
-  ctx.fillStyle = gradient;
-  ctx.fill();
+      const base = ctx.createLinearGradient(0, 0, w, h);
+      base.addColorStop(0, "rgba(249,230,240,0.58)");
+      base.addColorStop(0.48, "rgba(229,223,247,0.46)");
+      base.addColorStop(1, "rgba(239,215,235,0.58)");
 
-  ctx.strokeStyle = "rgba(255,255,255,0.85)";
-  ctx.lineWidth = 2;
-  ctx.stroke();
+      ctx.fillStyle = base;
+      ctx.fill();
 
-  return canvas.toDataURL("image/png");
-}
-    // 写真を縦横比を維持したまま中央で切り抜く
+      // 上側のハイライト
+      ctx.save();
+      ctx.clip();
+
+      const light = ctx.createLinearGradient(0, pad, 0, h);
+      light.addColorStop(0, "rgba(255,255,255,0.34)");
+      light.addColorStop(0.4, "rgba(255,255,255,0.06)");
+      light.addColorStop(1, "rgba(255,255,255,0)");
+
+      ctx.fillStyle = light;
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+
+      // 明るい縁
+      roundedRect(
+        ctx,
+        pad,
+        pad,
+        w - pad * 2,
+        h - pad * 2,
+        radius
+      );
+
+      const edge = ctx.createLinearGradient(0, 0, w, h);
+      edge.addColorStop(0, "rgba(255,255,255,0.95)");
+      edge.addColorStop(0.5, "rgba(233,218,251,0.50)");
+      edge.addColorStop(1, "rgba(255,245,250,0.85)");
+
+      ctx.strokeStyle = edge;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      return canvas.toDataURL("image/png");
+    }
+
+    // 写真の縦横比を維持して中央で切り抜く
     function drawCover(ctx, image, x, y, width, height) {
       const scale = Math.max(
         width / image.naturalWidth,
@@ -390,12 +436,14 @@
       const canvas = makeCanvas(512, 512);
       const ctx = canvas.getContext("2d");
 
-      ctx.fillStyle = "#E2DBEF";
-      ctx.fillRect(0, 0, 512, 512);
-
       if (image) {
+        // PNGに透明部分がある場合は、その透明部分を保持
         drawCover(ctx, image, 0, 0, 512, 512);
       } else {
+        // 写真の読み込み前・失敗時の代替表示
+        ctx.fillStyle = "#E2DBEF";
+        ctx.fillRect(0, 0, 512, 512);
+
         ctx.fillStyle = COLORS.purple;
         ctx.font = "400 240px Georgia, serif";
         ctx.textAlign = "center";
@@ -436,6 +484,7 @@
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);
       ctx.fillStyle = "rgba(255,255,255,0.16)";
       ctx.fill();
+
       ctx.strokeStyle = "rgba(255,255,255,0.9)";
       ctx.lineWidth = 2;
       ctx.stroke();
@@ -445,6 +494,7 @@
       ctx.lineTo(cx + 30, cy);
       ctx.lineTo(cx - 16, cy + 27);
       ctx.closePath();
+
       ctx.fillStyle = COLORS.white;
       ctx.fill();
 
@@ -476,7 +526,6 @@
         }
       };
 
-      // 読み込めない場合は既定のデザインを残す
       image.onerror = () => {
         console.info("既定の画像を使用します:", src);
       };
@@ -484,7 +533,12 @@
       image.src = src;
     }
 
+    let initialized = false;
+
     function initialize() {
+      if (initialized) return;
+      initialized = true;
+
       const scene = document.querySelector("a-scene");
       const target = document.querySelector("#card-target");
       const guide = document.querySelector("#scan-guide");
@@ -516,8 +570,17 @@
         panel.setAttribute("material", "src", panelTexture);
       });
 
-      avatar.setAttribute("material", "src", createAvatarTexture());
-      ytTrigger.setAttribute("material", "src", createVideoTexture());
+      avatar.setAttribute(
+        "material",
+        "src",
+        createAvatarTexture()
+      );
+
+      ytTrigger.setAttribute(
+        "material",
+        "src",
+        createVideoTexture()
+      );
 
       loadImage(CONFIG.avatarSrc, (image) => {
         avatar.setAttribute(
@@ -634,19 +697,28 @@
         resetStages();
 
         if (sequenceCompleted || reducedMotion) {
-          stages.forEach((_, index) => revealStage(index, false));
+          stages.forEach((_, index) => {
+            revealStage(index, false);
+          });
           sequenceCompleted = true;
           return;
         }
 
         revealStage(0, true);
 
-        timers.push(setTimeout(() => revealStage(1, true), 1000));
-        timers.push(setTimeout(() => revealStage(2, true), 2000));
+        timers.push(
+          setTimeout(() => revealStage(1, true), 1000)
+        );
 
-        timers.push(setTimeout(() => {
-          if (tracking) sequenceCompleted = true;
-        }, 2700));
+        timers.push(
+          setTimeout(() => revealStage(2, true), 2000)
+        );
+
+        timers.push(
+          setTimeout(() => {
+            if (tracking) sequenceCompleted = true;
+          }, 2700)
+        );
       });
 
       target.addEventListener("targetLost", () => {
@@ -710,9 +782,9 @@
             button.dataset.stage
           );
 
-          // 非表示・認識ロスト中のパネルには反応しない
           if (
             !tracking ||
+            !stage ||
             !stage.object3D.visible ||
             overlay.classList.contains("active")
           ) {
