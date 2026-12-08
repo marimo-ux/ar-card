@@ -23,7 +23,6 @@
       height: 100%;
     }
 
-    /* スマホ画面の操作ヒント（未認識時のみ表示） */
     #scan-guide {
       position: fixed;
       bottom: 36px;
@@ -53,91 +52,61 @@
   <div id="scan-guide">POINT CAMERA AT CARD FRONT</div>
 
   <a-scene
-    mindar-image="imageTargetSrc: ./targets.mind?v=2; filterMinCF: 0.0001; filterBeta: 0.001;"
+    mindar-image="imageTargetSrc: ./targets.mind?v=2;"
     color-space="sRGB"
-    renderer="colorManagement: true; alpha: true; antialias: true"
+    renderer="colorManagement: true; alpha: true"
     vr-mode-ui="enabled: false"
     device-orientation-permission-ui="enabled: false">
 
-    <!-- アセット読み込み（ご自身のファイル名に合わせてパスを変更してください） -->
-    <a-assets timeout="10000">
-      <!-- 1. モノクロプロフィール写真 -->
-      <img id="avatar-img" src="./avatar.png" crossorigin="anonymous">
-      <!-- 2. メスミー/Tripo等で作成した3Dキャラクター (.glb) -->
-      <a-asset-item id="character-glb" src="./character.glb"></a-asset-item>
-      <!-- 3. 16:9 ポートフォリオ紹介動画 (.mp4) -->
-      <video id="demo-video" src="./demo.mp4" preload="auto" loop muted playsinline webkit-playsinline crossorigin="anonymous"></video>
-    </a-assets>
-
-    <!-- タップ操作を受け付けるカメラ設定 -->
     <a-camera position="0 0 0" look-controls="enabled: false" cursor="fuse: false; rayOrigin: mouse;" raycaster="objects: .clickable"></a-camera>
 
-    <!-- ライティング（3Dキャラクターを柔らかく照らす） -->
-    <a-light type="ambient" color="#ffffff" intensity="0.95"></a-light>
+    <a-light type="ambient" color="#ffffff" intensity="1.0"></a-light>
     <a-light type="directional" position="0.5 1.2 1.5" color="#f4efff" intensity="0.7"></a-light>
 
-    <!-- 名刺ターゲット (縦型名刺の幅を 1.0 基準、高さを 1.75 基準として配置) -->
     <a-entity id="card-target" mindar-image-target="targetIndex: 0">
 
-      <!-- =========================================================
-           STAGE 1 (0秒): 上部フロステッド・ラベンダー プロフィールカード
-      ========================================================== -->
+      <!-- STAGE 1 (0秒): 上部プロフィールカード -->
       <a-entity id="stage-1" position="0 1.15 0.04" scale="0.001 0.001 0.001" visible="false">
-        <!-- すりガラス風ベース -->
-        <a-plane width="1.15" height="0.34" color="#cfc4f7" material="opacity: 0.62; transparent: true; roughness: 0.2"></a-plane>
-        <!-- 外枠ハイライト -->
+        <a-plane width="1.15" height="0.34" color="#cfc4f7" material="opacity: 0.65; transparent: true"></a-plane>
         <a-plane width="1.162" height="0.352" position="0 0 -0.002" color="#ffffff" material="opacity: 0.75; transparent: true"></a-plane>
-        <!-- 丸型アバター -->
-        <a-circle src="#avatar-img" radius="0.115" position="-0.38 0 0.005"></a-circle>
+        <!-- アバタープレースホルダー（画像用意後に src="#avatar-img" を追加） -->
+        <a-circle radius="0.115" position="-0.38 0 0.005" color="#8c82b8"></a-circle>
         <a-ring radius-inner="0.115" radius-outer="0.122" position="-0.38 0 0.006" color="#ffffff"></a-ring>
-        <!-- 名前 & 肩書き -->
         <a-text value="M A R I" position="-0.19 0.045 0.006" color="#ffffff" width="1.5" letter-spacing="4"></a-text>
         <a-text value="PRODUCT DESIGNER" position="-0.19 -0.045 0.006" color="#f3f0ff" width="0.82" letter-spacing="3"></a-text>
       </a-entity>
 
-      <!-- =========================================================
-           STAGE 2 (1秒後): カード右上端に座る3Dキャラクター
-      ========================================================== -->
+      <!-- STAGE 2 (1秒後): カード右上端の3Dモチーフ（.glb用意後に差し替え） -->
       <a-entity id="stage-2" position="0.32 0.88 0.08" scale="0.001 0.001 0.001" visible="false">
-        <a-gltf-model src="#character-glb" scale="0.28 0.28 0.28" rotation="0 -12 0"></a-gltf-model>
+        <a-dodecahedron radius="0.11" color="#a8a2ff" material="roughness: 0.25"></a-dodecahedron>
       </a-entity>
 
-      <!-- =========================================================
-           STAGE 3 (2秒後): カード下の 16:9 動画プレイヤー
-      ========================================================== -->
+      <!-- STAGE 3 (2秒後): カード下の 16:9 動画枠 -->
       <a-entity id="stage-3" position="0 -1.24 0.04" scale="0.001 0.001 0.001" visible="false">
-        <!-- グラス枠 -->
         <a-plane width="1.18" height="0.68" position="0 0 -0.002" color="#ffffff" material="opacity: 0.85; transparent: true"></a-plane>
-        <!-- 16:9 動画本体 (タップで再生/一時停止) -->
-        <a-video id="video-screen" class="clickable" src="#demo-video" width="1.15" height="0.647" position="0 0 0.002"></a-video>
-        <!-- 再生アイコンオーバーレイ（停止中のみ表示） -->
-        <a-entity id="play-badge" position="0 0 0.01">
-          <a-circle radius="0.09" color="#16223b" material="opacity: 0.65; transparent: true"></a-circle>
+        <a-plane width="1.15" height="0.647" position="0 0 0.002" color="#252b42" material="opacity: 0.85; transparent: true"></a-plane>
+        <a-entity position="0 0 0.01">
+          <a-circle radius="0.09" color="#16223b" material="opacity: 0.7; transparent: true"></a-circle>
           <a-ring radius-inner="0.09" radius-outer="0.096" color="#ffffff"></a-ring>
           <a-triangle vertex-a="0.032 0 0.002" vertex-b="-0.022 0.032 0.002" vertex-c="-0.022 -0.032 0.002" color="#ffffff"></a-triangle>
         </a-entity>
       </a-entity>
 
-      <!-- =========================================================
-           STAGE 4 (3秒後): 下部ナビゲーションバー (Work / Social / Contact)
-      ========================================================== -->
+      <!-- STAGE 4 (3秒後): 下部ナビゲーションバー -->
       <a-entity id="stage-4" position="0 -1.78 0.04" scale="0.001 0.001 0.001" visible="false">
         <a-plane width="1.15" height="0.26" color="#cfc4f7" material="opacity: 0.65; transparent: true"></a-plane>
         <a-plane width="1.162" height="0.272" position="0 0 -0.002" color="#ffffff" material="opacity: 0.75; transparent: true"></a-plane>
 
-        <!-- Work ボタン -->
         <a-entity class="clickable" data-url="https://note.com/" position="-0.36 0 0.005">
           <a-plane width="0.32" height="0.22" material="opacity: 0; transparent: true"></a-plane>
           <a-text value="Work" align="center" position="0 -0.01 0.002" color="#16223b" width="1.1"></a-text>
         </a-entity>
 
-        <!-- Social ボタン -->
         <a-entity class="clickable" data-url="https://x.com/" position="0 0 0.005">
           <a-plane width="0.32" height="0.22" material="opacity: 0; transparent: true"></a-plane>
           <a-text value="Social" align="center" position="0 -0.01 0.002" color="#16223b" width="1.1"></a-text>
         </a-entity>
 
-        <!-- Contact ボタン -->
         <a-entity class="clickable" data-url="mailto:hello@example.com" position="0.36 0 0.005">
           <a-plane width="0.32" height="0.22" material="opacity: 0; transparent: true"></a-plane>
           <a-text value="Contact" align="center" position="0 -0.01 0.002" color="#16223b" width="1.1"></a-text>
@@ -158,12 +127,8 @@
         document.querySelector("#stage-4")
       ];
 
-      const videoEl = document.querySelector("#demo-video");
-      const videoScreen = document.querySelector("#video-screen");
-      const playBadge = document.querySelector("#play-badge");
       let timers = [];
 
-      // アニメーション付きで各ステージを表示する関数
       function revealStage(el, delayMs, withFloat = false) {
         const t = setTimeout(() => {
           el.setAttribute("visible", "true");
@@ -175,7 +140,6 @@
             easing: "easeOutBack"
           });
 
-          // STAGE 5 (4秒後): 全要素が出揃ったら全体を微細に浮遊させる
           if (withFloat) {
             const floatTimer = setTimeout(() => {
               stages.forEach((item, idx) => {
@@ -196,7 +160,6 @@
         timers.push(t);
       }
 
-      // タイマーと表示状態のリセット
       function resetStages() {
         timers.forEach(clearTimeout);
         timers = [];
@@ -206,44 +169,23 @@
           el.setAttribute("scale", "0.001 0.001 0.001");
           el.setAttribute("visible", "false");
         });
-        videoEl.pause();
-        playBadge.setAttribute("visible", "true");
       }
 
-      // 名刺をカメラが認識したとき（1秒ごとに5段階展開）
       target.addEventListener("targetFound", () => {
         guide.classList.add("hidden");
         resetStages();
 
-        // Stage 1: 0秒（プロフィールカード）
         revealStage(stages[0], 0);
-        // Stage 2: 1秒後（3Dキャラクター）
         revealStage(stages[1], 1000);
-        // Stage 3: 2秒後（16:9動画プレイヤー）
         revealStage(stages[2], 2000);
-        // Stage 4: 3秒後（ナビゲーションバー） + Stage 5: 4秒後（全体浮遊開始）
         revealStage(stages[3], 3000, true);
       });
 
-      // 名刺がカメラから外れたとき
       target.addEventListener("targetLost", () => {
         guide.classList.remove("hidden");
         resetStages();
       });
 
-      // 16:9 動画のタップ再生・一時停止
-      videoScreen.addEventListener("click", () => {
-        if (videoEl.paused) {
-          videoEl.muted = false;
-          videoEl.play();
-          playBadge.setAttribute("visible", "false");
-        } else {
-          videoEl.pause();
-          playBadge.setAttribute("visible", "true");
-        }
-      });
-
-      // Work / Social / Contact のリンク遷移
       document.querySelectorAll(".clickable[data-url]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const url = btn.getAttribute("data-url");
