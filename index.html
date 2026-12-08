@@ -192,48 +192,41 @@
     <!-- 縦型名刺：幅1、高さ1.75を基準に配置 -->
     <a-entity id="card-target" mindar-image-target="targetIndex: 0">
 
-      <!-- 右上：自己紹介 -->
-      <a-entity
-        id="stage-1"
-        position="0.25 0.455 0.02"
-        visible="false"
-      >
-        <a-plane
-          class="panel clickable"
-          data-action="about"
-          data-stage="stage-1"
-          width="1.04"
-          height="0.83"
-          material="shader: flat; transparent: true; opacity: 0; depthWrite: false; side: double"
-        ></a-plane>
+      <!-- 右上：写真＋MARI -->
+<a-entity
+  id="stage-1"
+  position="0.25 0.455 0.02"
+  visible="false"
+>
+  <!-- 背景なし・タップ用の透明領域 -->
+  <a-plane
+    class="clickable"
+    data-action="about"
+    data-stage="stage-1"
+    width="1.04"
+    height="0.83"
+    material="shader: flat; transparent: true; opacity: 0; depthWrite: false; side: double"
+  ></a-plane>
 
-        <a-circle
-          id="avatar-circle"
-          class="fade-material"
-          radius="0.19"
-          position="0 0.105 0.012"
-          material="shader: flat; transparent: true; opacity: 0; depthWrite: false"
-        ></a-circle>
+  <a-circle
+    id="avatar-circle"
+    class="fade-material"
+    radius="0.19"
+    position="0 0.105 0.012"
+    material="shader: flat; transparent: true; opacity: 0; depthWrite: false"
+  ></a-circle>
 
-        <a-ring
-          class="fade-material"
-          radius-inner="0.193"
-          radius-outer="0.199"
-          position="0 0.105 0.014"
-          color="#FFFFFF"
-          material="shader: flat; transparent: true; opacity: 0; depthWrite: false"
-        ></a-ring>
-
-        <a-text
-          class="card-text"
-          value="About me"
-          align="center"
-          position="0 -0.21 0.016"
-          color="#1C293B"
-          width="1.12"
-          opacity="0"
-        ></a-text>
-      </a-entity>
+  <a-text
+    class="card-text"
+    value="MARI"
+    align="center"
+    position="0 -0.21 0.016"
+    color="#1C293B"
+    width="1.4"
+    letter-spacing="3"
+    opacity="0"
+  ></a-text>
+</a-entity>
 
       <!-- 右下：リンク -->
       <a-entity
