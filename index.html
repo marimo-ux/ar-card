@@ -73,7 +73,7 @@
 
     <a-camera position="0 0 0" look-controls="enabled: false" cursor="fuse: false; rayOrigin: mouse;" raycaster="objects: .clickable"></a-camera>
 
-    <a-light type="ambient" color="#ffffff" intensity="1.0"></a-light>
+    <a-light type="ambient" color="#ffffff" intensity="1.05"></a-light>
     <a-light type="directional" position="0.5 1.2 1.5" color="#f4efff" intensity="0.75"></a-light>
 
     <!-- 名刺ターゲット（幅 1.0 × 高さ 1.75 基準） -->
@@ -83,13 +83,9 @@
            0秒: 名刺左上端に座るキャラクター（登場後、手を振るモーション）
       ========================================================== -->
       <a-entity id="char-root" position="-0.24 0.96 0.06" scale="0.001 0.001 0.001" visible="false">
-        <!-- キャラクター本体（.glb準備後は <a-gltf-model> に差し替え） -->
         <a-entity id="char-body">
-          <!-- 体 -->
           <a-cylinder radius="0.09" height="0.18" position="0 0.04 0" color="#8c7ae6"></a-cylinder>
-          <!-- 頭 -->
           <a-sphere radius="0.11" position="0 0.19 0" color="#ffeaa7"></a-sphere>
-          <!-- 手を振る腕（ピボット基準で回転） -->
           <a-entity id="waving-arm" position="0.11 0.09 0.02">
             <a-cylinder radius="0.024" height="0.13" position="0.03 0.05 0" rotation="0 0 -25" color="#ffeaa7"></a-cylinder>
           </a-entity>
@@ -97,65 +93,61 @@
       </a-entity>
 
       <!-- =========================================================
-           1秒〜4秒: 右側4連カード（名刺の後ろ x:0.25, z:-0.01 から右 x:1.12 へスライド）
-           カードの高さ 1.75 に合わせて 4枚を均等配置
+           1秒〜4秒: 右側4連カード（角丸10＋フロステッドラベンダー＋紫白の縁）
       ========================================================== -->
-      <!-- 1秒目: 右四角 1（プロフィール / 自己紹介） -->
+      <!-- 1秒目: 右四角 1 -->
       <a-entity id="right-card-1" position="0.25 0.66 -0.01" visible="false">
-        <a-plane class="card-bg" width="1.05" height="0.39" color="#f3f0ff" material="opacity: 0; transparent: true"></a-plane>
-        <a-plane class="card-border" width="1.062" height="0.402" position="0 0 -0.001" color="#ffffff" material="opacity: 0; transparent: true"></a-plane>
-        <a-text class="card-text" value="MARI KOMORI" position="-0.44 0.07 0.005" color="#16223b" width="1.25" opacity="0"></a-text>
-        <a-text class="card-text" value="UI/UX & Product Designer" position="-0.44 -0.06 0.005" color="#4a5568" width="0.95" opacity="0"></a-text>
+        <a-plane class="glass-panel" data-w="1.05" data-h="0.39" data-r="10" width="1.05" height="0.39" material="transparent: true; opacity: 0; depthWrite: false"></a-plane>
+        <a-text class="card-text" value="MARI KOMORI" position="-0.44 0.07 0.005" color="#ffffff" width="1.25" opacity="0"></a-text>
+        <a-text class="card-text" value="UI/UX & Product Designer" position="-0.44 -0.06 0.005" color="#ede8ff" width="0.95" opacity="0"></a-text>
       </a-entity>
 
-      <!-- 2秒目: 右四角 2（プロダクト / iOS & Webアプリ） -->
+      <!-- 2秒目: 右四角 2 -->
       <a-entity id="right-card-2" position="0.25 0.22 -0.01" visible="false">
-        <a-plane class="card-bg" width="1.05" height="0.39" color="#f3f0ff" material="opacity: 0; transparent: true"></a-plane>
-        <a-plane class="card-border" width="1.062" height="0.402" position="0 0 -0.001" color="#ffffff" material="opacity: 0; transparent: true"></a-plane>
-        <a-text class="card-text" value="01 / iOS & Web Apps" position="-0.44 0.07 0.005" color="#16223b" width="1.15" opacity="0"></a-text>
-        <a-text class="card-text" value="ReMeet & AI Tools" position="-0.44 -0.06 0.005" color="#4a5568" width="0.95" opacity="0"></a-text>
+        <a-plane class="glass-panel" data-w="1.05" data-h="0.39" data-r="10" width="1.05" height="0.39" material="transparent: true; opacity: 0; depthWrite: false"></a-plane>
+        <a-text class="card-text" value="01 / iOS & Web Apps" position="-0.44 0.07 0.005" color="#ffffff" width="1.15" opacity="0"></a-text>
+        <a-text class="card-text" value="ReMeet & AI Tools" position="-0.44 -0.06 0.005" color="#ede8ff" width="0.95" opacity="0"></a-text>
       </a-entity>
 
-      <!-- 3秒目: 右四角 3（UXデザイン / オンボーディング改善） -->
+      <!-- 3秒目: 右四角 3 -->
       <a-entity id="right-card-3" position="0.25 -0.22 -0.01" visible="false">
-        <a-plane class="card-bg" width="1.05" height="0.39" color="#f3f0ff" material="opacity: 0; transparent: true"></a-plane>
-        <a-plane class="card-border" width="1.062" height="0.402" position="0 0 -0.001" color="#ffffff" material="opacity: 0; transparent: true"></a-plane>
-        <a-text class="card-text" value="02 / UX Audit & Design" position="-0.44 0.07 0.005" color="#16223b" width="1.15" opacity="0"></a-text>
-        <a-text class="card-text" value="SaaS & Onboarding Flow" position="-0.44 -0.06 0.005" color="#4a5568" width="0.95" opacity="0"></a-text>
+        <a-plane class="glass-panel" data-w="1.05" data-h="0.39" data-r="10" width="1.05" height="0.39" material="transparent: true; opacity: 0; depthWrite: false"></a-plane>
+        <a-text class="card-text" value="02 / UX Audit & Design" position="-0.44 0.07 0.005" color="#ffffff" width="1.15" opacity="0"></a-text>
+        <a-text class="card-text" value="SaaS & Onboarding Flow" position="-0.44 -0.06 0.005" color="#ede8ff" width="0.95" opacity="0"></a-text>
       </a-entity>
 
-      <!-- 4秒目: 右四角 4（16:9 動画 / ショーケース） -->
+      <!-- 4秒目: 右四角 4 -->
       <a-entity id="right-card-4" position="0.25 -0.66 -0.01" visible="false">
-        <a-plane class="card-bg" width="1.05" height="0.39" color="#f3f0ff" material="opacity: 0; transparent: true"></a-plane>
-        <a-plane class="card-border" width="1.062" height="0.402" position="0 0 -0.001" color="#ffffff" material="opacity: 0; transparent: true"></a-plane>
-        <a-text class="card-text" value="03 / Interactive Demo" position="-0.44 0.07 0.005" color="#16223b" width="1.15" opacity="0"></a-text>
-        <a-text class="card-text" value="Watch 30s Reel" position="-0.44 -0.06 0.005" color="#4a5568" width="0.95" opacity="0"></a-text>
+        <a-plane class="glass-panel" data-w="1.05" data-h="0.39" data-r="10" width="1.05" height="0.39" material="transparent: true; opacity: 0; depthWrite: false"></a-plane>
+        <a-text class="card-text" value="03 / Interactive Demo" position="-0.44 0.07 0.005" color="#ffffff" width="1.15" opacity="0"></a-text>
+        <a-text class="card-text" value="Watch 30s Reel" position="-0.44 -0.06 0.005" color="#ede8ff" width="0.95" opacity="0"></a-text>
       </a-entity>
 
       <!-- =========================================================
-           5秒目: 下部3連連絡先バー（名刺の下端 y:-0.78 から y:-1.14 へ上から降りる）
-           横幅は名刺＋右カード群の全体幅（約 2.15）に揃える
+           5秒目: 下部3連連絡先バー（角丸10＋フロステッドラベンダー＋紫白の縁）
       ========================================================== -->
       <a-entity id="bottom-bar" position="0.58 -0.78 -0.01" visible="false">
-        <a-plane class="card-bg" width="2.14" height="0.34" color="#f3f0ff" material="opacity: 0; transparent: true"></a-plane>
-        <a-plane class="card-border" width="2.152" height="0.352" position="0 0 -0.001" color="#ffffff" material="opacity: 0; transparent: true"></a-plane>
+        <a-plane class="glass-panel" data-w="2.14" data-h="0.34" data-r="10" width="2.14" height="0.34" material="transparent: true; opacity: 0; depthWrite: false"></a-plane>
 
         <!-- 左丸: Work -->
         <a-entity class="clickable" data-url="https://note.com/" position="-0.68 0 0.005">
-          <a-circle class="icon-circle" radius="0.105" color="#dcd6f7" material="opacity: 0; transparent: true"></a-circle>
-          <a-text class="card-text" value="Work" align="center" position="0 -0.005 0.002" color="#16223b" width="0.85" opacity="0"></a-text>
+          <a-circle class="icon-circle" radius="0.105" color="#ffffff" material="opacity: 0; transparent: true"></a-circle>
+          <a-ring class="icon-ring" radius-inner="0.103" radius-outer="0.108" color="#e4dcff" material="opacity: 0; transparent: true"></a-ring>
+          <a-text class="card-text" value="Work" align="center" position="0 -0.005 0.002" color="#ffffff" width="0.85" opacity="0"></a-text>
         </a-entity>
 
         <!-- 中央丸: Social -->
         <a-entity class="clickable" data-url="https://x.com/" position="0 0 0.005">
-          <a-circle class="icon-circle" radius="0.105" color="#dcd6f7" material="opacity: 0; transparent: true"></a-circle>
-          <a-text class="card-text" value="Social" align="center" position="0 -0.005 0.002" color="#16223b" width="0.85" opacity="0"></a-text>
+          <a-circle class="icon-circle" radius="0.105" color="#ffffff" material="opacity: 0; transparent: true"></a-circle>
+          <a-ring class="icon-ring" radius-inner="0.103" radius-outer="0.108" color="#e4dcff" material="opacity: 0; transparent: true"></a-ring>
+          <a-text class="card-text" value="Social" align="center" position="0 -0.005 0.002" color="#ffffff" width="0.85" opacity="0"></a-text>
         </a-entity>
 
         <!-- 右丸: Contact -->
         <a-entity class="clickable" data-url="mailto:hello@example.com" position="0.68 0 0.005">
-          <a-circle class="icon-circle" radius="0.105" color="#dcd6f7" material="opacity: 0; transparent: true"></a-circle>
-          <a-text class="card-text" value="Mail" align="center" position="0 -0.005 0.002" color="#16223b" width="0.85" opacity="0"></a-text>
+          <a-circle class="icon-circle" radius="0.105" color="#ffffff" material="opacity: 0; transparent: true"></a-circle>
+          <a-ring class="icon-ring" radius-inner="0.103" radius-outer="0.108" color="#e4dcff" material="opacity: 0; transparent: true"></a-ring>
+          <a-text class="card-text" value="Mail" align="center" position="0 -0.005 0.002" color="#ffffff" width="0.85" opacity="0"></a-text>
         </a-entity>
       </a-entity>
 
@@ -163,10 +155,84 @@
   </a-scene>
 
   <script>
+    // モックアップの「透けるフロステッド・ラベンダー＋紫白の縁＋角丸10」テクスチャを生成する関数
+    function createFrostedLavenderTexture(widthUnits, heightUnits, radiusPx = 10) {
+      const scale = 420; // 高解像度テクスチャ用倍率
+      const w = Math.round(widthUnits * scale);
+      const h = Math.round(heightUnits * scale);
+      const r = radiusPx * 2.4; // WebGL空間で視覚的に約10px相当の丸みになる比率
+
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+
+      const pad = 6; // 外周の紫白グロー用の余白
+      const rw = w - pad * 2;
+      const rh = h - pad * 2;
+
+      function drawRoundedRect(x, y, width, height, radius) {
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + width - radius, y);
+        ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+        ctx.lineTo(x + width, y + height - radius);
+        ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+        ctx.lineTo(x + radius, y + height);
+        ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+      }
+
+      // 1. ベース：背景が透ける半透明ラベンダー〜シルバーのすりガラスグラデーション
+      drawRoundedRect(pad, pad, rw, rh, r);
+      const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+      bgGrad.addColorStop(0.0, "rgba(218, 206, 248, 0.46)");
+      bgGrad.addColorStop(0.45, "rgba(182, 174, 224, 0.36)");
+      bgGrad.addColorStop(1.0, "rgba(198, 184, 245, 0.48)");
+      ctx.fillStyle = bgGrad;
+      ctx.fill();
+
+      // 2. 内側の柔らかな光沢ハイライト（ガラスの厚み感）
+      ctx.save();
+      ctx.clip();
+      const glossGrad = ctx.createRadialGradient(w * 0.25, h * 0.15, 10, w * 0.5, h * 0.5, w * 0.85);
+      glossGrad.addColorStop(0.0, "rgba(255, 255, 255, 0.32)");
+      glossGrad.addColorStop(0.6, "rgba(235, 228, 255, 0.08)");
+      glossGrad.addColorStop(1.0, "rgba(165, 150, 230, 0.18)");
+      ctx.fillStyle = glossGrad;
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+
+      // 3. 紫白（ホワイト〜ラベンダーパープル）のグラデーション縁取り＋ほのかな発光
+      drawRoundedRect(pad, pad, rw, rh, r);
+      const borderGrad = ctx.createLinearGradient(0, 0, w, h);
+      borderGrad.addColorStop(0.0, "rgba(255, 255, 255, 0.95)");
+      borderGrad.addColorStop(0.5, "rgba(222, 208, 255, 0.85)");
+      borderGrad.addColorStop(1.0, "rgba(255, 255, 255, 0.95)");
+
+      ctx.shadowColor = "rgba(214, 198, 255, 0.75)";
+      ctx.shadowBlur = 10;
+      ctx.lineWidth = 3.2;
+      ctx.strokeStyle = borderGrad;
+      ctx.stroke();
+
+      return canvas.toDataURL("image/png");
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
+      // すべての .glass-panel に角丸・透け感テクスチャを適用
+      document.querySelectorAll(".glass-panel").forEach((plane) => {
+        const w = parseFloat(plane.getAttribute("data-w"));
+        const h = parseFloat(plane.getAttribute("data-h"));
+        const r = parseFloat(plane.getAttribute("data-r") || "10");
+        const dataUrl = createFrostedLavenderTexture(w, h, r);
+        plane.setAttribute("material", "src", dataUrl);
+      });
+
       const target = document.querySelector("#card-target");
       const guide = document.querySelector("#scan-guide");
-
       const charRoot = document.querySelector("#char-root");
       const wavingArm = document.querySelector("#waving-arm");
 
@@ -180,21 +246,20 @@
       const bottomBar = document.querySelector("#bottom-bar");
       let timers = [];
 
-      // パネル内の背景・枠・文字をなめらかにフェードインさせる関数
-      function fadeInPanel(panelEl, dur = 500) {
-        panelEl.querySelectorAll(".card-bg").forEach(bg => {
+      function fadeInPanel(panelEl, dur = 550) {
+        panelEl.querySelectorAll(".glass-panel").forEach(bg => {
           bg.setAttribute("animation__fade", {
-            property: "material.opacity", from: 0, to: 0.88, dur, easing: "easeOutCubic"
-          });
-        });
-        panelEl.querySelectorAll(".card-border").forEach(bd => {
-          bd.setAttribute("animation__fade", {
-            property: "material.opacity", from: 0, to: 0.95, dur, easing: "easeOutCubic"
+            property: "material.opacity", from: 0, to: 1, dur, easing: "easeOutCubic"
           });
         });
         panelEl.querySelectorAll(".icon-circle").forEach(ic => {
           ic.setAttribute("animation__fade", {
-            property: "material.opacity", from: 0, to: 0.9, dur, easing: "easeOutCubic"
+            property: "material.opacity", from: 0, to: 0.28, dur, easing: "easeOutCubic"
+          });
+        });
+        panelEl.querySelectorAll(".icon-ring").forEach(rg => {
+          rg.setAttribute("animation__fade", {
+            property: "material.opacity", from: 0, to: 0.85, dur, easing: "easeOutCubic"
           });
         });
         panelEl.querySelectorAll(".card-text").forEach(tx => {
@@ -204,23 +269,20 @@
         });
       }
 
-      // 状態リセット
       function resetAll() {
         timers.forEach(clearTimeout);
         timers = [];
 
-        // 0秒キャラクターリセット
         charRoot.removeAttribute("animation__pop");
         wavingArm.removeAttribute("animation__wave");
         charRoot.setAttribute("scale", "0.001 0.001 0.001");
         charRoot.setAttribute("visible", "false");
 
-        // 右カード1〜4リセット（名刺の裏 x:0.25, z:-0.01 に戻す）
         rightCards.forEach(item => {
           item.el.removeAttribute("animation__slide");
           item.el.setAttribute("position", `0.25 ${item.y} -0.01`);
           item.el.setAttribute("visible", "false");
-          item.el.querySelectorAll(".card-bg, .card-border").forEach(m => {
+          item.el.querySelectorAll(".glass-panel").forEach(m => {
             m.removeAttribute("animation__fade");
             m.setAttribute("material", "opacity", 0);
           });
@@ -230,11 +292,10 @@
           });
         });
 
-        // 下3連バーリセット（名刺下端の裏 y:-0.78, z:-0.01 に戻す）
         bottomBar.removeAttribute("animation__drop");
         bottomBar.setAttribute("position", "0.58 -0.78 -0.01");
         bottomBar.setAttribute("visible", "false");
-        bottomBar.querySelectorAll(".card-bg, .card-border, .icon-circle").forEach(m => {
+        bottomBar.querySelectorAll(".glass-panel, .icon-circle, .icon-ring").forEach(m => {
           m.removeAttribute("animation__fade");
           m.setAttribute("material", "opacity", 0);
         });
@@ -244,12 +305,11 @@
         });
       }
 
-      // ターゲット認識時の5段階アニメーション実行
       target.addEventListener("targetFound", () => {
         guide.classList.add("hidden");
         resetAll();
 
-        // 【0秒目】キャラクター登場 ＋ 手を振るアニメーション開始
+        // 【0秒目】キャラクター登場 ＋ 手を振る
         charRoot.setAttribute("visible", "true");
         charRoot.setAttribute("animation__pop", {
           property: "scale",
@@ -268,9 +328,9 @@
           easing: "easeInOutSine"
         });
 
-        // 【1秒〜4秒目】右の四角1〜4が名刺の後ろから右へスーッとスライド
+        // 【1秒〜4秒目】右のグラスカード1〜4が名刺の後ろから右へスーッとスライド
         rightCards.forEach((item, idx) => {
-          const delay = (idx + 1) * 1000; // 1000ms, 2000ms, 3000ms, 4000ms
+          const delay = (idx + 1) * 1000;
           const t = setTimeout(() => {
             item.el.setAttribute("visible", "true");
             item.el.setAttribute("animation__slide", {
@@ -305,7 +365,6 @@
         resetAll();
       });
 
-      // 連絡先ボタンのクリック遷移
       document.querySelectorAll(".clickable[data-url]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const url = btn.getAttribute("data-url");
