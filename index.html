@@ -228,68 +228,54 @@
   ></a-text>
 </a-entity>
 
-      <!-- 右下：リンク -->
-      <a-entity
-        id="stage-2"
-        position="0.25 -0.455 0.02"
-        visible="false"
-      >
-        <a-plane
-          class="panel"
-          width="1.04"
-          height="0.83"
-          material="shader: flat; transparent: true; opacity: 0; depthWrite: false; side: double"
-        ></a-plane>
+      <!-- 右下：独立したリンクボタン -->
+<a-entity
+  id="stage-2"
+  position="0.25 -0.455 0.02"
+  visible="false"
+>
+  <!-- Website -->
+  <a-plane
+    class="panel clickable"
+    data-action="website"
+    data-stage="stage-2"
+    position="0 0.22 0.012"
+    width="1.04"
+    height="0.36"
+    material="shader: flat; transparent: true; opacity: 0; depthWrite: false; side: double"
+  ></a-plane>
 
-        <a-plane
-          class="clickable"
-          data-action="website"
-          data-stage="stage-2"
-          position="0 0.17 0.012"
-          width="0.92"
-          height="0.32"
-          material="shader: flat; transparent: true; opacity: 0; depthWrite: false"
-        ></a-plane>
+  <a-text
+    class="card-text"
+    value="Website"
+    align="center"
+    position="0 0.22 0.016"
+    color="#1C293B"
+    width="1.12"
+    opacity="0"
+  ></a-text>
 
-        <a-text
-          class="card-text"
-          value="Website"
-          align="center"
-          position="0 0.17 0.016"
-          color="#1C293B"
-          width="1.12"
-          opacity="0"
-        ></a-text>
+  <!-- Instagram -->
+  <a-plane
+    class="panel clickable"
+    data-action="instagram"
+    data-stage="stage-2"
+    position="0 -0.22 0.012"
+    width="1.04"
+    height="0.36"
+    material="shader: flat; transparent: true; opacity: 0; depthWrite: false; side: double"
+  ></a-plane>
 
-        <a-plane
-          class="fade-material"
-          width="0.68"
-          height="0.002"
-          position="0 0 0.014"
-          color="#C7BEDA"
-          material="shader: flat; transparent: true; opacity: 0; depthWrite: false"
-        ></a-plane>
-
-        <a-plane
-          class="clickable"
-          data-action="instagram"
-          data-stage="stage-2"
-          position="0 -0.17 0.012"
-          width="0.92"
-          height="0.32"
-          material="shader: flat; transparent: true; opacity: 0; depthWrite: false"
-        ></a-plane>
-
-        <a-text
-          class="card-text"
-          value="Instagram"
-          align="center"
-          position="0 -0.17 0.016"
-          color="#1C293B"
-          width="1.12"
-          opacity="0"
-        ></a-text>
-      </a-entity>
+  <a-text
+    class="card-text"
+    value="Instagram"
+    align="center"
+    position="0 -0.22 0.016"
+    color="#1C293B"
+    width="1.12"
+    opacity="0"
+  ></a-text>
+</a-entity>
 
       <!-- 下部：16:9動画カード -->
       <a-entity
@@ -316,6 +302,7 @@
     // ご自身のURL・動画IDをここに設定してください
     // 空欄のリンクは開かず、未設定の案内を表示します
     // ===================================================
+    
     const CONFIG = {
       aboutUrl: "",
       websiteUrl: "",
@@ -358,26 +345,28 @@
       return canvas;
     }
 
-    function createPanelTexture() {
-      const canvas = makeCanvas(624, 498);
-      const ctx = canvas.getContext("2d");
+    function createPanelTexture(width = 1.04, height = 0.36) {
+  const scale = 600;
+  const w = Math.round(width * scale);
+  const h = Math.round(height * scale);
+  const canvas = makeCanvas(w, h);
+  const ctx = canvas.getContext("2d");
 
-      roundedRect(ctx, 5, 5, 614, 488, 30);
+  roundedRect(ctx, 5, 5, w - 10, h - 10, 24);
 
-      const gradient = ctx.createLinearGradient(0, 0, 624, 498);
-      gradient.addColorStop(0, "rgba(248,246,252,0.96)");
-      gradient.addColorStop(1, "rgba(228,221,241,0.94)");
+  const gradient = ctx.createLinearGradient(0, 0, w, h);
+  gradient.addColorStop(0, "rgba(248,246,252,0.96)");
+  gradient.addColorStop(1, "rgba(228,221,241,0.94)");
 
-      ctx.fillStyle = gradient;
-      ctx.fill();
+  ctx.fillStyle = gradient;
+  ctx.fill();
 
-      ctx.strokeStyle = "rgba(255,255,255,0.85)";
-      ctx.lineWidth = 2;
-      ctx.stroke();
+  ctx.strokeStyle = "rgba(255,255,255,0.85)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
 
-      return canvas.toDataURL("image/png");
-    }
-
+  return canvas.toDataURL("image/png");
+}
     // 写真を縦横比を維持したまま中央で切り抜く
     function drawCover(ctx, image, x, y, width, height) {
       const scale = Math.max(
