@@ -219,16 +219,14 @@
           material="shader: flat; transparent: true; opacity: 0; depthWrite: false"
         ></a-circle>
 
-                <a-text
-          class="card-text"
-          value="MARI"
-          align="center"
-          position="0 -0.23 0.016"
-          color="#1C293B"
-          width="2.35"
-          letter-spacing="3"
-          opacity="0"
-        ></a-text>
+                        <a-plane
+          id="mari-name"
+          class="fade-material"
+          position="0 -0.24 0.016"
+          width="0.80"
+          height="0.20"
+          material="shader: flat; transparent: true; opacity: 0; depthWrite: false"
+        ></a-plane>
 
         <a-text
           class="card-text"
@@ -574,7 +572,24 @@
         "0.56 -1.55 0.02"
       ];
 
-      const panelTexture = createPanelTexture();
+      // 大きく、くっきりした太字のMARI
+const nameCanvas = makeCanvas(1024, 256);
+const nameCtx = nameCanvas.getContext("2d");
+
+nameCtx.clearRect(0, 0, 1024, 256);
+nameCtx.fillStyle = "#1C293B";
+nameCtx.font = '700 210px Arial, "Helvetica Neue", sans-serif';
+nameCtx.textAlign = "center";
+nameCtx.textBaseline = "middle";
+nameCtx.fillText("MARI", 512, 135);
+
+document.querySelector("#mari-name").setAttribute(
+  "material",
+  "src",
+  nameCanvas.toDataURL("image/png")
+);
+
+const panelTexture = createPanelTexture();
 
       document.querySelectorAll(".panel").forEach((panel) => {
         panel.setAttribute("material", "src", panelTexture);
